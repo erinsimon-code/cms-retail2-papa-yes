@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --py-dark: #0E3B2E;          /* forest green: announcement bar, header, footer, hero, dark sections, primary button */
+  --py-dark-2: #155440;        /* dark panels, primary-button hover */
+  --py-ink: #13201A;           /* body text on light backgrounds */
+  --py-accent: #FF8A3D;        /* papaya accent on DARK backgrounds ONLY, never on white */
+  --py-accent-hover: #F2762A;  /* accent button hover */
+  --py-red: #C8103F;           /* form errors only (no sale badges on this site) */
+  --py-muted: #56685F;         /* secondary text */
+  --py-border: #DCE6E0;        /* borders */
+  --py-paper: #F4F8F5;         /* light section backgrounds */
+  --py-white: #FFFFFF;         /* cards */
+}
+
+@theme inline {
+  --color-background: var(--py-paper);
+  --color-foreground: var(--py-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--py-paper);
+  color: var(--py-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Headings: Plus Jakarta Sans 800 */
+h1, h2, h3, h4 {
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+}
+
+/* Primary button on LIGHT backgrounds: dark green fill, WHITE text, lighter green on hover */
+.btn-primary {
+  background: var(--py-dark);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+.btn-primary:hover {
+  background: var(--py-dark-2);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Accent button on DARK backgrounds: papaya fill, INK text, darker papaya on hover */
+.btn-accent {
+  background: var(--py-accent);
+  color: var(--py-ink);
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+.btn-accent:hover {
+  background: var(--py-accent-hover);
+}
+.btn-accent:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary button for dark backgrounds */
+.btn-outline-light {
+  color: var(--py-white);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Secondary button for light backgrounds */
+.btn-outline-dark {
+  color: var(--py-dark);
+  border: 2px solid var(--py-dark);
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-outline-dark:hover {
+  background: var(--py-border);
+}
+
+/* Links on light backgrounds: ink, underlined (never papaya on white) */
+.link-ink {
+  color: var(--py-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-ink:hover {
+  color: var(--py-dark);
+}
+
+/* Links on dark backgrounds */
+.link-light {
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.15s ease;
+}
+.link-light:hover {
+  color: var(--py-accent);
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--py-ink);
+  outline-offset: 2px;
+}
+.dark-surface :focus-visible {
+  outline-color: var(--py-accent);
+}
